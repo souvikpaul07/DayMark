@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DayMark</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,560;9..144,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="26" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M19 3.5 28.5 13H22a3 3 0 0 1-3-3V3.5Z" fill="currentColor"></path>
+          <path d="M10 18.5h12M10 23h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <div>
+          <strong>DayMark</strong>
+          <span>Your days only</span>
+        </div>
+      </div>
+
+      <section class="balance" aria-labelledby="balance-kicker">
+        <p id="balance-kicker" class="kicker">Leave</p>
+        <p class="balance-value" id="balance-value">…</p>
+        <p class="balance-caption" id="balance-caption">Loading</p>
+        <div class="bar" id="balance-bar" hidden><span id="balance-bar-fill"></span></div>
+        <p class="meta" id="balance-meta"></p>
+        <form id="allowance-form">
+          <label for="allowance" id="allowance-label">How many leave days do you have this year?</label>
+          <div class="inline">
+            <input id="allowance" type="number" min="0" max="366" step="any" inputmode="decimal" placeholder="18">
+            <button type="submit">Save</button>
+          </div>
+        </form>
+        <p class="hint">A full day counts as 1. A half day counts as 0.5. Holidays and notes are not counted.</p>
+      </section>
+
+      <section class="agenda-block" aria-labelledby="agenda-title">
+        <h2 id="agenda-title">This month</h2>
+        <p class="hint" id="agenda-empty">No leave or holidays this month.</p>
+        <div id="agenda" class="agenda"></div>
+      </section>
+
+      <ul class="legend">
+        <li><i class="swatch leave"></i> Leave</li>
+        <li><i class="swatch half"></i> Half day</li>
+        <li><i class="swatch holiday"></i> Holiday</li>
+        <li><i class="swatch note"></i> Note</li>
+      </ul>
+
+      <div class="account">
+        <div>
+          <strong id="user-name"></strong>
+          <span id="user-email"></span>
+        </div>
+        <div class="account-actions">
+          <button type="button" id="account-open" class="ghost">Account</button>
+          <button type="button" id="sign-out" class="ghost">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="board">
+      <header class="cal-head">
+        <div class="cal-title">
+          <label class="sr-only" for="month">Month</label>
+          <select id="month"></select>
+          <label class="sr-only" for="year">Year</label>
+          <input id="year" type="number" min="1970" max="2100" inputmode="numeric">
+        </div>
+        <div class="cal-nav">
+          <button type="button" id="prev" aria-label="Previous month">‹</button>
+          <button type="button" id="today">Today</button>
+          <button type="button" id="next" aria-label="Next month">›</button>
+        </div>
+      </header>
+      <p class="month-count" id="month-count"></p>
+      <p id="status" class="status" role="status"></p>
+      <div class="weekdays" aria-hidden="true">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <p id="grid-status">Loading your calendar…</p>
+      <div id="grid" class="grid" role="grid" aria-label="Month" hidden></div>
+    </main>
+
+    <aside class="day-panel" id="day-panel" aria-live="polite">
+      <div id="day-placeholder" class="day-placeholder">
+        <p>Select a day to add a note, a leave, or a holiday.</p>
+      </div>
+      <div id="day-body" hidden>
+        <header class="day-head">
+          <div>
+            <p id="day-weekday" class="kicker"></p>
+            <h2 id="day-heading" tabindex="-1"></h2>
+          </div>
+          <button type="button" id="close-day" aria-label="Close day">×</button>
+        </header>
+        <div id="entry-list" class="entry-list"></div>
+        <p id="entry-empty" class="hint">Nothing here yet.</p>
+        <form id="entry-form">
+          <div class="segmented" role="radiogroup" aria-label="What to add">
+            <label><input type="radio" name="kind" value="note" checked><span>Note</span></label>
+            <label><input type="radio" name="kind" value="leave"><span>Leave</span></label>
+            <label><input type="radio" name="kind" value="holiday"><span>Holiday</span></label>
+          </div>
+          <div id="leave-fields" hidden>
+            <div class="segmented" role="radiogroup" aria-label="Leave length">
+              <label><input type="radio" name="portion" value="full" checked><span>Full day</span></label>
+              <label><input type="radio" name="portion" value="half"><span>Half day</span></label>
+            </div>
+            <div id="half-fields" hidden>
+              <div class="segmented" role="radiogroup" aria-label="Which half">
+                <label><input type="radio" name="halfDay" value="morning" checked><span>Morning</span></label>
+                <label><input type="radio" name="halfDay" value="afternoon"><span>Afternoon</span></label>
+              </div>
+            </div>
+          </div>
+          <label for="body" id="body-label">Note</label>
+          <textarea id="body" maxlength="2000" placeholder="Write the note for this day"></textarea>
+          <p id="entry-error" class="alert" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="button" id="entry-cancel" class="ghost" hidden>Cancel</button>
+            <button type="submit" id="entry-submit">Add to this day</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <form id="account-form">
+      <h2 id="account-title">Account</h2>
+      <label for="account-name">Name</label>
+      <input id="account-name" name="name" type="text" maxlength="80" required autocomplete="name">
+      <p class="meta" id="account-email"></p>
+      <fieldset>
+        <legend>Change password</legend>
+        <label for="current-password">Current password</label>
+        <input id="current-password" type="password" autocomplete="current-password">
+        <label for="new-password">New password</label>
+        <input id="new-password" type="password" autocomplete="new-password" minlength="10" maxlength="200">
+      </fieldset>
+      <p id="account-error" class="alert" role="alert" hidden></p>
+      <div class="form-actions">
+        <button type="button" id="account-cancel" class="ghost">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <noscript><p class="noscript">DayMark needs JavaScript to show your calendar.</p></noscript>
+  <script src="/js/calendar.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · DayMark</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,560;9..144,650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="auth" data-page="register">
+  <main class="auth-card">
+    <a class="brand" href="/login">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="3" width="26" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="2"></rect>
+        <path d="M19 3.5 28.5 13H22a3 3 0 0 1-3-3V3.5Z" fill="currentColor"></path>
+        <path d="M10 18.5h12M10 23h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <span>DayMark</span>
+    </a>
+    <h1>Create your account.</h1>
+    <p class="lede">Your calendar is stored with your account, so you can open the same days from any device.</p>
+    <form>
+      <p class="alert" role="alert" hidden></p>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required maxlength="80">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="200">
+      <label for="confirm">Confirm password</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" required minlength="10" maxlength="200">
+      <p class="hint">At least 10 characters. You’ll be the only person who can see this calendar.</p>
+      <button type="submit">Create account</button>
+    </form>
+    <p class="switch">Already have an account? <a href="/login">Sign in</a></p>
+  </main>
+  <script src="/js/auth.js" type="module"></script>
+</body>
+</html>
